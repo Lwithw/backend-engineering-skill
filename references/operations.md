@@ -1,0 +1,49 @@
+# Reliability, performance and operations
+
+## Outside services
+
+For each one, decide: timeout, which errors to retry, backoff and maximum attempts, what happens on duplicates, rate limits, alerting, and how to recover by hand. Do not blindly retry operations that are not idempotent. Add circuit breaking only where justified.
+
+## Webhooks
+
+Verify the signature, check the timestamp if provided, store the event ID, process idempotently, acknowledge only once safely stored, and expect duplicates and wrong order.
+
+## Background jobs
+
+- Limit concurrency and queue size.
+- Make jobs safe to retry after a crash.
+- Track state, attempts and failure reason.
+- Send repeatedly failing jobs to a dead-letter queue.
+- Shut down gracefully.
+- Version event formats and avoid unnecessary personal data.
+
+## Performance
+
+- Measure before optimising.
+- Set targets for important requests.
+- Fix the measured bottleneck: often queries and missing indexes.
+- Cache only with a clear rule for expiry, and never leak across users or tenants.
+
+## Logs and monitoring
+
+- Structured logs with a request ID. No passwords or tokens.
+- Track request rate, errors, latency, saturation and queue age.
+- Provide liveness (is it running) and readiness (can it serve) checks.
+- Alert only on things someone can act on. Write a runbook for each critical alert.
+
+## Deployment
+
+- Settings come from the environment and are validated at startup.
+- Separate credentials for each environment.
+- Lock dependency versions.
+- CI runs formatting, linting, tests, security checks and build.
+- Build once, promote the same artifact, smoke test after deploy.
+- Know how to roll back or roll forward.
+- Back up, and test restoring. Decide how much data you can lose and how long you can be down.
+
+## Language notes
+
+- Go: handle errors, pass `context`, bound goroutines, run the race detector.
+- TypeScript/Node: strict types, validate at runtime, handle every promise.
+- Python: type hints, pinned dependencies, care with blocking calls in async code.
+- Java/.NET: watch transaction boundaries, cancellation and resource cleanup.

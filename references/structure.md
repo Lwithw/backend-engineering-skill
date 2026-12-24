@@ -1,0 +1,84 @@
+# Structure and architecture
+
+## Pick the simplest thing that works
+
+| Style | What it means | Use it when |
+|---|---|---|
+| Layered | Handler, service, repository | Small app, mostly create/read/update/delete |
+| Modular monolith | One deployable app split by business feature | Good default for most products |
+| Hexagonal (ports and adapters) | Business logic talks to interfaces; databases and providers plug in | Rules are important, or outside systems may change |
+| Microservices | Separately deployed services | Teams truly need independent deploys, scaling or fault isolation |
+
+These can be combined: a modular monolith where one complex module is hexagonal is normal.
+
+## Layered
+
+```
+src/
+  main            # start the app, connect the pieces
+  config/         # read and validate settings
+  handlers/       # HTTP in and out only
+  services/       # business rules
+  repositories/   # database access
+migrations/
+tests/
+```
+
+## Modular monolith
+
+```
+src/
+  main
+  modules/
+    users/
+      api         # what other modules may call
+      service
+      repository
+      tests/
+    orders/
+      ...
+  platform/       # logging, database connection, config
+migrations/
+```
+
+Rules:
+- A module owns its tables. Others do not read or write them directly.
+- Call another module through its public interface.
+- Use events only when the caller does not need the answer now.
+
+## Hexagonal
+
+```
+src/
+  domain/         # business rules, no framework or database imports
+  application/    # use cases, and the ports (interfaces) they need
+  adapters/
+    inbound/      # HTTP, CLI, queue consumer
+    outbound/     # database, payment provider, email
+  main            # choose adapters and wire them together
+```
+
+Dependencies point inward:
+
+```
+HTTP handler -> use case -> domain
+                   |
+                   v
+                 port  <- database adapter
+```
+
+A **port** is an interface describing what the business logic needs. An **adapter** is the code that does it with a real tool. Tests can plug in a simple in-memory adapter.
+
+## Habits that keep any structure healthy
+
+- Handlers translate requests and responses. They hold no business rules.
+- Repositories save and load. They do not decide policy.
+- Keep request, database and domain objects separate when their jobs differ.
+- Add an interface where it gives a real boundary or test seam, not for every class.
+- Avoid circular imports, global mutable state and a `common` or `utils` dumping ground.
+- Do not create empty folders for features that do not exist.
+- Do not reorganise the whole repository while adding one feature.
+
+## Record big decisions
+
+For choices that are hard to reverse, write a short decision record: problem, decision, alternatives, consequences, how to undo it.
