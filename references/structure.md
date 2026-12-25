@@ -56,6 +56,7 @@ migrations/
 ```
 
 - Each module changes only its own tables. Keep `shared/` very small.
+- Every table, including shared ones, has a named owner. Shared tables are not a shortcut into another module's data.
 - Make run order explicit. Check that the migration tool supports several folders; if not, use one folder with the module in each file name.
 - Test all migrations together on an empty database.
 

@@ -5,7 +5,7 @@
 - Decide what each table owns, what is unique and what may be empty.
 - Use foreign keys, `UNIQUE`, `NOT NULL` and `CHECK` constraints.
 - Money: integer minor units (paise, cents) or exact decimal, with the currency. Define rounding.
-- Time: store in UTC; convert at the edges.
+- Time: store moments (created, paid) as UTC instants. Store calendar dates (birthday, expiry date) as dates, without time-zone conversion. For future local schedules (opening hours, repeating appointments), keep the local time and IANA time zone, e.g. `Asia/Kolkata`.
 - Add indexes for real queries (see Indexing below).
 - Plan how long data is kept and how it is deleted.
 
@@ -35,7 +35,7 @@ Transferring money is two writes. If the second fails, the first must be undone.
 - Keep transactions short.
 - Do not call external services while a transaction is open.
 - Know your isolation level (below) and how your database locks.
-- Retry deadlocks and serialisation failures a limited number of times.
+- Retry only temporary errors such as deadlocks and serialisation failures. Retry the **whole** transaction, a limited number of times, with increasing random delays, within the request's deadline. Make sure a retry cannot repeat outside actions such as charges or emails.
 - A transaction alone does not stop all races. For limited stock, update atomically:
 
 ```sql

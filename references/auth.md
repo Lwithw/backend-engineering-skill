@@ -27,6 +27,13 @@ When unsure, use sessions.
 - Give the same response whether or not the account exists.
 - After a password change, end other sessions.
 
+## Extra protection
+
+- Offer multi-factor authentication (MFA), especially for admins. Provide single-use recovery codes, stored hashed, and a verified process for a lost device.
+- Issue a new session ID after login, to prevent session fixation.
+- API keys: show once, store hashed, limit their access, set expiry, and allow revoking and rotating.
+- Test permission rules, including what must be refused.
+
 ## Signing in with another provider
 
 - **OAuth 2.0** grants an app limited access to something. **OpenID Connect** adds identity, and is what "Sign in with Google" should use.

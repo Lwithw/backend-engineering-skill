@@ -30,6 +30,9 @@ Verify the signature, check the timestamp if provided, store the event ID, proce
 - Structured logs with a request ID. No passwords or tokens.
 - Track request rate, errors, latency, saturation and queue age.
 - Provide liveness (is it running) and readiness (can it serve) checks.
+- When work crosses services, queues or workers, pass a trace context along (e.g. OpenTelemetry) and link logs to it.
+- Do not use user or request IDs as metric labels.
+- For important services, set a target (SLO), such as the share of requests that succeed, and act when you are missing it.
 - Alert only on things someone can act on. Write a runbook for each critical alert.
 
 ## Deployment

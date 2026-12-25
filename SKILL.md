@@ -31,7 +31,8 @@ Build the smallest correct system that protects its business rules, data and use
 |---|---|
 | Small (typo, one field, small bug) | Read the related code, fix, run the tests, report in a few lines |
 | Medium (endpoint, job, schema change) | Short plan, build, test, review the diff |
-| Large or risky (new module, money, auth, data migration) | Written plan and approval first, then slices |
+| Large or risky (new module, money, auth, data migration) | Written plan with decisions and risks, then build the requested scope in slices; ask about anything material that is unclear |
+| Destructive or affects production | Get explicit approval before acting |
 
 ## Workflow
 

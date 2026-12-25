@@ -21,6 +21,8 @@
 | 429 | Too many requests |
 | 500 | Our fault |
 
+For invalid input, pick `400` or `422` using the project or framework convention and apply it the same way everywhere.
+
 ## One error shape everywhere
 
 ```json
