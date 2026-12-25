@@ -36,7 +36,7 @@ Build the smallest correct system that protects its business rules, data and use
 ## Workflow
 
 1. **Discover.** Read the docs, folder tree, entry points, tests, migrations, CI and `git status`. Search for existing code before adding more. Note tests that already fail.
-2. **Specify.** Goal, non-goals, users, business rules, states, permissions, acceptance criteria.
+2. **Specify.** Goal, non-goals, users, business rules, states, permissions, acceptance criteria. For new systems or large features, ask about size: users, peak requests, data growth, and acceptable downtime and data loss. If unknown, state an assumption and design simply.
 3. **Design.** Where the code goes, API and data changes, what happens on failure, how it will be tested.
 4. **Build.** One slice at a time, with tests.
 5. **Verify.** Run tests, lint, type checks and build.
@@ -61,11 +61,13 @@ If the request is only to investigate or explain, do not edit files.
 | Working on | Read |
 |---|---|
 | Folders, layers, monolith, hexagonal, modules | `references/structure.md` |
+| Whether to use a cache, queue, worker, webhook or WebSocket | `references/when-to-use.md` |
 | APIs, errors, validation | `references/api.md` |
 | Schema, transactions, idempotency, migrations | `references/database.md` |
 | What and how to test | `references/testing.md` |
 | Auth, secrets, tenants, privacy, cryptography | `references/security.md` |
 | Queues, webhooks, performance, logs, deployment | `references/operations.md` |
+| A bug or a production problem | `references/debugging.md` |
 | Trying to break your own work | `references/attack-testing.md` |
 | Reviewing and finishing | `references/checklists.md` |
 

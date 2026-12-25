@@ -46,6 +46,29 @@ Rules:
 - Call another module through its public interface.
 - Use events only when the caller does not need the answer now.
 
+### Migrations per module
+
+```
+migrations/
+  shared/     # database extensions and truly common tables
+  users/
+  orders/
+```
+
+- Each module changes only its own tables. Keep `shared/` very small.
+- Make run order explicit. Check that the migration tool supports several folders; if not, use one folder with the module in each file name.
+- Test all migrations together on an empty database.
+
+### Keeping a later move to microservices possible
+
+Separate folders help, but boundaries matter more:
+
+- No direct reads, writes or joins across modules' tables. Go through the module's interface.
+- Avoid foreign keys across modules; store the ID and check it in code. This gives up a database guarantee, so decide deliberately, and keep foreign keys inside a module.
+- A transaction spanning modules is a warning: after a split it cannot stay one transaction.
+
+Do not split until there is a real need.
+
 ## Hexagonal
 
 ```

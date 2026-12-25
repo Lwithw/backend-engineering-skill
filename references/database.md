@@ -6,8 +6,25 @@
 - Use foreign keys, `UNIQUE`, `NOT NULL` and `CHECK` constraints.
 - Money: integer minor units (paise, cents) or exact decimal, with the currency. Define rounding.
 - Time: store in UTC; convert at the edges.
-- Add indexes for real queries, and check the query plan.
+- Add indexes for real queries (see Indexing below).
 - Plan how long data is kept and how it is deleted.
+
+## Data modelling
+
+- **Normalise first:** store each fact once. Duplicate only for a measured need or to keep history, such as the price at the time of an order.
+- **Deleting:** a hard delete removes the row. A soft delete marks it, keeps history, and must be filtered in every query. Personal data may still need real deletion.
+- **History:** for money and important actions, record who changed what and when.
+- **States:** list the allowed changes, e.g. `placed -> paid -> delivered`, and reject all others.
+
+## Indexing
+
+An index helps the database find rows without reading the whole table.
+
+- Index columns often used to filter, join or sort.
+- In a combined index, column order matters.
+- Unique constraints usually create an index already.
+- Every index takes space and slows writes, so do not index everything.
+- Check the query plan (often `EXPLAIN`) before and after.
 
 ## Transactions
 

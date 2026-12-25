@@ -36,6 +36,10 @@ Assert:  a conflict error, and no second charge
 
 Assert the effect (rows, charges, messages), not only the status code.
 
+## Fixing a bug
+
+See `debugging.md`.
+
 ## Good habits
 
 - Name the behaviour: `rejects_payment_for_cancelled_order`.

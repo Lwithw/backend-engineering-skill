@@ -53,10 +53,12 @@ Then try:
 | Area | Guide |
 |---|---|
 | Folder structure and architecture | [structure.md](references/structure.md) |
+| When to use Redis, queues, workers, webhooks, WebSockets | [when-to-use.md](references/when-to-use.md) |
 | API design | [api.md](references/api.md) |
 | Database, transactions, idempotency, migrations | [database.md](references/database.md) |
 | Testing | [testing.md](references/testing.md) |
 | Security and privacy | [security.md](references/security.md) |
+| Debugging and production incidents | [debugging.md](references/debugging.md) |
 | Attacking your own work | [attack-testing.md](references/attack-testing.md) |
 | Reliability, performance, deployment | [operations.md](references/operations.md) |
 | Review checklists | [checklists.md](references/checklists.md) |

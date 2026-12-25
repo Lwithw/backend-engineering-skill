@@ -34,9 +34,36 @@ Never send stack traces, SQL, secrets or internal hostnames to clients.
 - Validate types, lengths, ranges, formats and allowed values.
 - Reject unexpected fields where a client could set something it should not, such as `role` or `price`.
 - Allowlist sort and filter fields.
-- Paginate lists and cap the page size.
+- Paginate lists and cap the page size (see Pagination).
 - Limit body size and set timeouts.
 - Rate limit login, one-time code, search and other costly or abusable endpoints.
 - Configure CORS narrowly. CORS is not authentication.
-- Do not break existing clients. Version or deprecate deliberately.
 - Document each endpoint with an example request and its errors.
+
+## API documentation
+
+- Describe HTTP APIs with **OpenAPI**, the standard format.
+- **Swagger UI**, Redoc or Scalar turn it into a browsable page.
+- Generate the description from code, or write it first and check the code against it. Either way, check in CI that they match.
+- Include authentication, examples and errors.
+- Protect or disable the docs page in production for private APIs. Hiding it does not secure the API.
+- Document WebSocket and message events separately, for example with AsyncAPI.
+
+## Pagination
+
+| Type | How | Use when |
+|---|---|---|
+| Offset | `?page=3&limit=20` | Small, stable lists where users jump to a page |
+| Cursor | `?after=<cursor>&limit=20` | Large or fast-changing lists, feeds |
+
+Offset gets slower on deep pages and can skip or repeat items when data changes. A cursor needs a stable, unique sort order.
+
+## Versioning
+
+Changing an API can break apps already installed on users' phones.
+
+- **Usually safe:** adding an endpoint or an optional request field, or a response field if clients ignore unknown ones.
+- **Breaking:** removing or renaming a field, changing its type or meaning, making a field required, changing errors clients depend on.
+- Prefer compatible changes. Create a new version only for breaking ones.
+- Put the version in the path (`/v1/orders`) or a header, and stay consistent.
+- Before removing an old version, announce a date, check who still uses it and give migration steps.
