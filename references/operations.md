@@ -41,6 +41,25 @@ Verify the signature, check the timestamp if provided, store the event ID, proce
 - Know how to roll back or roll forward.
 - Back up, and test restoring. Decide how much data you can lose and how long you can be down.
 
+## Local setup
+
+- One documented command each to install, run and test.
+- Commit `.env.example` with names and fake values; never commit `.env`.
+- Provide synthetic seed data.
+- Use Docker or Compose for databases and other services when it makes setup easier.
+
+## Scaling basics
+
+- Measure first. Fix queries before adding servers.
+- Keep app servers stateless: put sessions, files and job state in shared storage, so you can run several copies.
+- Count database connections across all copies.
+- Read replicas take read load but can be behind. Do not read from one right after a write the user must see.
+
+## Feature flags and reconciliation
+
+- A feature flag turns a feature off without redeploying. Remove old flags.
+- For payments and other external records, regularly compare your data with the provider's and investigate differences.
+
 ## Language notes
 
 - Go: handle errors, pass `context`, bound goroutines, run the race detector.

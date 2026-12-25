@@ -43,6 +43,18 @@ UPDATE items SET stock = stock - 1 WHERE id = ? AND stock > 0;
 -- zero rows changed means sold out
 ```
 
+## Two people editing the same record
+
+| Locking | How | Use when |
+|---|---|---|
+| Optimistic | Keep a `version` column; update only if it is unchanged, else report a conflict | Clashes are rare |
+| Pessimistic | Lock the row (`SELECT ... FOR UPDATE`) inside a short transaction | Clashes are likely |
+
+```sql
+UPDATE orders SET status = ?, version = version + 1 WHERE id = ? AND version = ?;
+-- zero rows changed: someone else updated it first
+```
+
 ## Idempotency
 
 An operation is **idempotent** if repeating it has the same effect as doing it once. It matters because users double-click and clients retry after timeouts.

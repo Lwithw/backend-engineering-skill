@@ -56,6 +56,8 @@ Then try:
 | When to use Redis, queues, workers, webhooks, WebSockets | [when-to-use.md](references/when-to-use.md) |
 | API design | [api.md](references/api.md) |
 | Database, transactions, idempotency, migrations | [database.md](references/database.md) |
+| Login and permissions | [auth.md](references/auth.md) |
+| File uploads | [files.md](references/files.md) |
 | Testing | [testing.md](references/testing.md) |
 | Security and privacy | [security.md](references/security.md) |
 | Debugging and production incidents | [debugging.md](references/debugging.md) |

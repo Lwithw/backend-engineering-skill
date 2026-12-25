@@ -33,6 +33,7 @@ After building a feature, stop being its author and try to break it.
 | Files | Wrong type, oversized, `../` in the name | Rejected |
 | URL fetching | Give internal or metadata addresses | Blocked |
 | Leaks | Trigger errors; read responses and logs | No secrets or internals |
+| CSRF | Submit a state-changing request from another site using the login cookie | Refused |
 | Forged webhook | Missing or wrong signature | Rejected |
 
 ## Report

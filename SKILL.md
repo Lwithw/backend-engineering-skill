@@ -63,6 +63,8 @@ If the request is only to investigate or explain, do not edit files.
 | Folders, layers, monolith, hexagonal, modules | `references/structure.md` |
 | Whether to use a cache, queue, worker, webhook or WebSocket | `references/when-to-use.md` |
 | APIs, errors, validation | `references/api.md` |
+| Login, sessions, tokens, roles | `references/auth.md` |
+| File uploads and storage | `references/files.md` |
 | Schema, transactions, idempotency, migrations | `references/database.md` |
 | What and how to test | `references/testing.md` |
 | Auth, secrets, tenants, privacy, cryptography | `references/security.md` |

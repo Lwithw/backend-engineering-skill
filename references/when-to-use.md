@@ -34,6 +34,8 @@ These are examples. Prefer what the project already uses, and check current docu
 
 Use it for caching, sessions, shared rate limits and short-lived codes. Before caching, decide when data expires, how updates clear it and what happens if Redis is down. Do not make a cache the only copy of important data such as payments.
 
+When a popular entry expires, many requests may rebuild it at once (a cache stampede). Let one rebuild it while others wait or use the old value, and vary expiry times.
+
 ## Easy to confuse
 
 - A **service worker** runs in the browser. A **background worker** runs on the server.

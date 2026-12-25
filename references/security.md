@@ -17,6 +17,15 @@ Ask: what is valuable, who could abuse it, and where does untrusted data enter?
 - Run dependency, secret and static-analysis scans in CI.
 - Follow current OWASP guidance.
 
+## CSRF
+
+If the browser sends login cookies automatically, another website can trick a logged-in user's browser into making a request.
+
+- Use the framework's CSRF protection (anti-CSRF tokens).
+- Set `SameSite` on cookies, as an extra layer.
+- Never change data on a `GET` request.
+- APIs that accept only a token in the `Authorization` header are generally not exposed to this.
+
 ## Multi-tenant apps
 
 A tenant is one customer organisation sharing your system.
