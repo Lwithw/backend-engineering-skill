@@ -27,6 +27,15 @@
 {"error": {"code": "ORDER_ALREADY_PAID", "message": "This order is already paid."}}
 ```
 
+For invalid input, add details per field:
+
+```json
+{"error": {"code": "VALIDATION_FAILED", "message": "Check the highlighted fields.",
+  "fields": [{"field": "quantity", "message": "Must be at least 1."}]}}
+```
+
+Use the same shape for permission, conflict and unexpected errors.
+
 Never send stack traces, SQL, secrets or internal hostnames to clients.
 
 ## Safety and compatibility

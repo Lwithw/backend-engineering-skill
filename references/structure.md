@@ -92,6 +92,34 @@ HTTP handler -> use case -> domain
 
 A **port** is an interface describing what the business logic needs. An **adapter** is the code that does it with a real tool. Tests can plug in a simple in-memory adapter.
 
+## Hexagonal module inside a modular monolith
+
+```
+modules/
+  users/              # simple module: stays flat
+    api
+    service
+    repository
+  orders/             # important rules: hexagonal
+    api               # what other modules may call
+    domain/           # order, money, allowed state changes
+    application/      # use cases such as place_order, and ports
+    adapters/
+      http/           # handlers
+      database/       # repository implementations
+      payments/       # external provider client
+```
+
+| Piece | Goes in |
+|---|---|
+| Entities, value objects, business rules | `domain/` |
+| Use cases | `application/` |
+| Repository and provider interfaces (ports) | `application/` |
+| Their implementations | `adapters/` |
+| HTTP handlers | `adapters/http/` |
+
+Choose per module. Do not add these folders to a simple one.
+
 ## Habits that keep any structure healthy
 
 - Handlers translate requests and responses. They hold no business rules.

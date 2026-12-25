@@ -39,7 +39,7 @@ Build the smallest correct system that protects its business rules, data and use
 2. **Specify.** Goal, non-goals, users, business rules, states, permissions, acceptance criteria. For new systems or large features, ask about size: users, peak requests, data growth, and acceptable downtime and data loss. If unknown, state an assumption and design simply.
 3. **Design.** Where the code goes, API and data changes, what happens on failure, how it will be tested.
 4. **Build.** One slice at a time, with tests.
-5. **Verify.** Run tests, lint, type checks and build.
+5. **Verify.** Run tests, lint, type checks and build. Report each separately; one passing says nothing about another. Mark any not run.
 6. **Attack.** For anything that takes input or protects data or money, try to break what you built using `references/attack-testing.md`. Fix what breaks and keep the attack as a test.
 7. **Review.** Read the diff using `references/checklists.md`.
 8. **Report.** What changed, commands run and their results, what was not verified, remaining risks.

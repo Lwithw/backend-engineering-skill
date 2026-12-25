@@ -27,6 +27,16 @@ When unsure, use sessions.
 - Give the same response whether or not the account exists.
 - After a password change, end other sessions.
 
+## Signing in with another provider
+
+- **OAuth 2.0** grants an app limited access to something. **OpenID Connect** adds identity, and is what "Sign in with Google" should use.
+- Use a maintained library, the authorization code flow with PKCE, and validate `state`, `nonce` and redirect URLs.
+
+## Service to service
+
+- Give each service its own identity and only the access it needs, using short-lived tokens or mutual TLS.
+- Do not trust a request just because it comes from the internal network.
+
 ## Permissions
 
 - **Role based:** users have roles (`admin`, `staff`, `customer`); roles grant actions.

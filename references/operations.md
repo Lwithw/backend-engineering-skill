@@ -12,6 +12,7 @@ Verify the signature, check the timestamp if provided, store the event ID, proce
 
 - Limit concurrency and queue size.
 - Make jobs safe to retry after a crash.
+- Messages can arrive twice or out of order. Deduplicate, and check current state before applying one.
 - Track state, attempts and failure reason.
 - Send repeatedly failing jobs to a dead-letter queue.
 - Shut down gracefully.

@@ -34,7 +34,7 @@ Transferring money is two writes. If the second fails, the first must be undone.
 
 - Keep transactions short.
 - Do not call external services while a transaction is open.
-- Learn your database's isolation levels and locking.
+- Know your isolation level (below) and how your database locks.
 - Retry deadlocks and serialisation failures a limited number of times.
 - A transaction alone does not stop all races. For limited stock, update atomically:
 
@@ -42,6 +42,18 @@ Transferring money is two writes. If the second fails, the first must be undone.
 UPDATE items SET stock = stock - 1 WHERE id = ? AND stock > 0;
 -- zero rows changed means sold out
 ```
+
+## Isolation levels
+
+How much concurrent transactions can see of each other.
+
+| Level | What can still go wrong (SQL standard) |
+|---|---|
+| Read committed | Reading a row twice can give different values |
+| Repeatable read | New matching rows may appear |
+| Serializable | Behaves as if one at a time; be ready to retry failures |
+
+Defaults and behaviour differ between databases, so check yours. Use constraints, atomic updates or locks for critical rules, and serializable when a rule spans several rows that these cannot protect.
 
 ## Two people editing the same record
 
